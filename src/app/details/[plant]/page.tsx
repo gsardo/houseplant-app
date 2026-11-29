@@ -1,6 +1,7 @@
 import "./details.css";
 import { getPlantBySlug } from "@/data/plants";
 import Image from "next/image";
+import { FavouriteButton } from "@/components/my-plants/favourite-button";
 
 interface PlantDetailsPageProps {
   params: Promise<{ plant: string }>;
@@ -33,6 +34,7 @@ export default async function PlantDetailsPage({ params }: PlantDetailsPageProps
             width={400} 
             height={400}
           />
+          <FavouriteButton plantId={plant.id} />
           <h3>Traits</h3>
           <div id="plant-tags">
             {plant.categories.easyCare && <span>Easy Care</span>}

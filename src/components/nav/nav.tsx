@@ -2,6 +2,7 @@
 import "./nav.css";
 import { useState } from "react";
 import Link from "next/link";
+import { logoutAction } from "@/app/actions";
 
 const publicNavItems = [
   { href: "/", label: "Gallery"},
@@ -13,8 +14,10 @@ const publicNavItems = [
 
 
 
-export function Nav() {
-  const navItems = publicNavItems;
+export function Nav({ isSignedIn = false }: { isSignedIn?: boolean }) {
+  const navItems = isSignedIn
+    ? [...publicNavItems.slice(0, -1), { href: "/my-plants", label: "My Plants" }, publicNavItems[publicNavItems.length - 1]]
+    : publicNavItems;
   const [isNavVisible, setIsNavVisible] = useState(false);
 
   return (
@@ -36,6 +39,15 @@ export function Nav() {
               </Link>
             </li>
           ))}
+          <li>
+            {isSignedIn ? (
+              <form action={logoutAction}>
+                <button type="submit">Sign out</button>
+              </form>
+            ) : (
+              <Link href="/login">Sign in</Link>
+            )}
+          </li>
         </ul>
       </nav>
     </header>
