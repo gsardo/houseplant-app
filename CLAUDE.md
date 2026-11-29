@@ -27,6 +27,18 @@ Next.js 15 App Router + React 19 + TypeScript + Tailwind v4, all under `src/` (n
 
 Mixed approach: plain per-feature `.css` files imported by components, a CSS module for the questionnaire (`questionnaire.module.css`), and global styles in `src/app/globals.css`. `src/css.d.ts` provides CSS typings.
 
+### Auth and My Plants (stubbed)
+
+`next-auth` (v5 beta) is configured in `src/auth.ts` with a hard-coded `user` / `pa55word` credentials stub. Saved plants live in an in-memory store in `src/lib/my-plants.ts`, and server actions are in `src/app/actions.ts`. See the project notes below for status.
+
 ### Dependencies not yet wired up
 
-`next-auth` (v5 beta) and `@vercel/blob` are installed, and `src/components/gallery/` (upload form and image grid) is the likely consumer, but there is no auth config. The README documents a Prisma + Vercel Postgres setup (`DATABASE_URL`, `DIRECT_URL`, client generated to `src/generated/prisma/`), but Prisma is not in `package.json` and there is no schema yet. Treat that section of the README as planned, not current.
+`@vercel/blob` is installed with `src/components/gallery/` (upload form and image grid) as the likely consumer, but it is parked. The README documents a Prisma + Vercel Postgres setup (`DATABASE_URL`, `DIRECT_URL`, client generated to `src/generated/prisma/`), but Prisma is not in `package.json` and there is no schema yet. Treat that section of the README as planned, not current.
+
+## Project notes
+
+Product vision, build status and open decisions live in `memory/` and are imported here so every session sees them. Update those files as work progresses.
+
+@memory/project-vision.md
+@memory/project-build-status.md
+@memory/project-pending-decisions.md

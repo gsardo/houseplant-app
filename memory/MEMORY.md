@@ -1,0 +1,3 @@
+- [Project vision](project-vision.md) — public plant dictionary + optional accounts, My Plants, later reminders; no care advice
+- [Build status](project-build-status.md) — stubbed auth, mocked My Plants, what's verified
+- [Pending decisions](project-pending-decisions.md) — real auth, Prisma, reminders, gallery, privacy, next steps

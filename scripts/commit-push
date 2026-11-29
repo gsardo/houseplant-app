@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Stage everything, commit with a short summary message, and push to origin.
+# Usage: commit-push ["optional message"]
+# With no message, the staged diff is summarised by `claude -p` (if installed);
+# otherwise it falls back to a file-count message.
+set -euo pipefail
+
+# Always operate on this repo, wherever the command is run from.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if [[ -z "$(git status --porcelain)" ]]; then
+  echo "Nothing to commit."
+  exit 0
+fi
+
+git add -A
+
+msg="${1:-}"
+if [[ -z "$msg" ]] && command -v claude >/dev/null 2>&1; then
+  echo "Summarising changes..."
+  msg=$( { git diff --cached --stat; git diff --cached | head -c 60000; } \
+    | claude -p "Write a git commit message for this staged diff: one imperative summary line under 72 characters, then optionally a blank line and up to 3 short bullet points. Output only the message, no quotes or code fences." \
+    2>/dev/null || true)
+fi
+
+if [[ -z "$msg" ]]; then
+  count=$(git diff --cached --name-only | wc -l | tr -d ' ')
+  msg="Update ${count} file(s) - $(date '+%Y-%m-%d %H:%M')"
+fi
+
+echo "Commit message:"; echo "$msg" | sed 's/^/  /'
+git commit -m "$msg"
+git push origin "$(git branch --show-current)"
